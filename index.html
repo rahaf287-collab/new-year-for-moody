@@ -1,344 +1,122 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عام جديد لمودي</title>
-  <style>
-    :root {
-      --bg: #120d16;
-      --card: #1d1524;
-      --accent: #f3b6c6;
-      --accent-2: #ffdca8;
-      --text: #fff7fa;
-      --muted: #d6c5d0;
-    }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9ed"><title>A little gift for you, my love ♡</title>
+<style>
+:root{--rose:#b76e82;--ink:#59434a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8f5,#f7e5eb);color:var(--ink);font-family:Georgia,serif}main{max-width:720px;margin:auto;padding:28px 18px 55px;text-align:center}.eyebrow,.small{font:12px Arial,sans-serif;letter-spacing:2px;color:#a87583}.eyebrow{text-transform:uppercase}h1{font-size:clamp(30px,8vw,50px);font-weight:normal;line-height:1.15}p{font-size:17px;line-height:1.8}button{border:0;border-radius:30px;background:var(--rose);color:white;padding:13px 23px;font-size:15px;cursor:pointer}.cover{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center}.envelope-wrap{margin:30px auto;cursor:pointer}.envelope{position:relative;width:min(78vw,310px);height:195px;background:#d9a8b5;border-radius:5px;box-shadow:0 15px 35px #9f647522;overflow:hidden}.envelope:before,.envelope:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:2}.envelope:before{left:0;border-width:0 155px 115px 0;border-color:transparent transparent #e9c2cc transparent}.envelope:after{right:0;border-width:0 0 115px 155px;border-color:transparent transparent #e2b4c0 transparent}.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:155px solid transparent;border-right:155px solid transparent;border-top:112px solid #c98e9f;transform-origin:top;transition:transform .8s;z-index:4}.seal{position:absolute;z-index:5;top:82px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;background:#fff1f3;color:#ae667b;display:grid;place-items:center;font-size:25px}.letter{position:absolute;z-index:1;left:10%;bottom:8px;width:80%;height:155px;background:#fffaf7;padding:20px;display:grid;place-items:center;font-size:19px;transition:transform .8s}.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .letter{transform:translateY(-105px)}.envelope.open .seal{opacity:0}.section{display:none;background:#fffaf7dd;border:1px solid #efd8df;border-radius:22px;padding:27px 20px;margin:22px 0;box-shadow:0 12px 35px #9f647510}.section.show{display:block;animation:fade .7s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}@media(min-width:600px){.memory-grid{grid-template-columns:repeat(3,1fr)}}.photo{position:relative;aspect-ratio:4/5;border:1px dashed #d8aab7;border-radius:13px;background:#f9edf0;display:grid;place-items:center;padding:0;overflow:hidden;font:13px Arial;color:#9b7180}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;background:linear-gradient(to top,#2d1820cc,#2d182018 55%,transparent);color:#fff;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;text-align:right}.note{font-size:18px;line-height:1.9}.music{margin:18px auto;padding:15px;border-radius:16px;background:#f8edf0}audio{width:100%;margin-top:10px}footer{margin-top:35px;font-size:14px;color:#a87583}
+</style></head>
+<body><main>
+<section class="cover" id="cover"><div class="eyebrow">A little something for you</div><h1>A little gift for you,<br>my love ♡</h1><p>I made this with you in mind.</p>
+<div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0"><div class="envelope" id="envelope"><div class="letter">To my favorite person ♡</div><div class="flap"></div><div class="seal">♥</div></div></div>
+<button id="openBtn">Open your letter ♡</button><div class="small" style="margin-top:14px">tap the envelope</div></section>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<section class="section" id="welcome"><div class="eyebrow">For you, Moody</div><h1>Before this year ends…</h1><p class="note">I just wanted to remind you how grateful I am that you're in my life. ♡</p><button class="next" data-next="memories-time">Keep going →</button></section>
 
-    body {
-      font-family: "Tajawal", "Cairo", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #2a1933 0%, var(--bg) 60%);
-      color: var(--text);
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 28px 18px 60px;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      color: var(--accent-2);
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 16px 0 28px;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .dot.active {
-      background: var(--accent-2);
-      transform: scale(1.3);
-    }
-
-    .page {
-      display: none;
-      animation: fadeIn 0.35s ease;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      font-size: 1.4rem;
-      color: var(--accent);
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .grid { display: grid; gap: 16px; }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .grid-5 { grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); }
-
-    .photo-card {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--card);
-      aspect-ratio: 4 / 5;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .photo-card img, .card-stack img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .overlay-caption {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      padding: 16px;
-      background: linear-gradient(to top, rgba(12, 8, 16, 0.88), rgba(12, 8, 16, 0.1) 58%, transparent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .card-stack {
-      display: flex;
-      flex-direction: column;
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--card);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .card-stack .media {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-    }
-
-    .below-caption {
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 32px;
-      gap: 12px;
-    }
-
-    .btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid rgba(255, 220, 168, 0.35);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--accent-2);
-      color: #1a1120;
-    }
-
-    .btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .counter {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>عام جديد لمودي</h1>
-      <div class="dots" id="dots"></div>
-    </header>
-
-    <!-- صفحة 1: أوقات قضيناها سوا (4 صور + نص فوقها) -->
-    <section class="page active">
-      <h2 class="section-title">أوقات قضيناها سوا</h2>
-      <div class="grid grid-4">
-        <div class="photo-card">
-          <img src="IMG_3122.jpeg" alt="أوقات قضيناها سوا 1" />
-          <div class="overlay-caption">أوقات قضيناها سوا — 1</div>
-        </div>
-        <div class="photo-card">
-          <img src="IMG_6580.png" alt="أوقات قضيناها سوا 2" />
-          <div class="overlay-caption">أوقات قضيناها سوا — 2</div>
-        </div>
-        <div class="photo-card">
-          <img src="IMG_3170.jpeg" alt="أوقات قضيناها سوا 3" />
-          <div class="overlay-caption">أوقات قضيناها سوا — 3</div>
-        </div>
-        <div class="photo-card">
-          <img src="IMG_3171.jpeg" alt="أوقات قضيناها سوا 4" />
-          <div class="overlay-caption">أوقات قضيناها سوا — 4</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 2: الهدايا اللي جبتها لي (2 صور) -->
-    <section class="page">
-      <h2 class="section-title">الهدايا اللي جبتها لي</h2>
-      <div class="grid grid-2">
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3844.jpeg" alt="هدية 1" /></div>
-          <div class="below-caption">هدية 1</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_4926.jpeg" alt="هدية 2" /></div>
-          <div class="below-caption">هدية 2</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 3: قد إيش كنت فخورة فيه (2 صور) -->
-    <section class="page">
-      <h2 class="section-title">قد إيش كنت فخورة فيه</h2>
-      <div class="grid grid-2">
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3110.png" alt="فخورة فيه 1" /></div>
-          <div class="below-caption">لحظة فخر 1</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3174.jpeg" alt="فخورة فيه 2" /></div>
-          <div class="below-caption">لحظة فخر 2</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 4: كيف كنت تحاول تسعدني - الجزء 1 (5 صور) -->
-    <section class="page">
-      <h2 class="section-title">كيف كنت تحاول تسعدني (1/2)</h2>
-      <div class="grid grid-5">
-        <div class="card-stack">
-          <div class="media"><img src="IMG_4818.jpeg" alt="يسعدني 1" /></div>
-          <div class="below-caption">محاولة إسعاد 1</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3120.jpeg" alt="يسعدني 2" /></div>
-          <div class="below-caption">محاولة إسعاد 2</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_6176.jpeg" alt="يسعدني 3" /></div>
-          <div class="below-caption">محاولة إسعاد 3</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_6679.jpeg" alt="يسعدني 4" /></div>
-          <div class="below-caption">محاولة إسعاد 4</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3161.jpeg" alt="يسعدني 5" /></div>
-          <div class="below-caption">محاولة إسعاد 5</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 5: كيف كنت تحاول تسعدني - الجزء 2 (4 صور) -->
-    <section class="page">
-      <h2 class="section-title">كيف كنت تحاول تسعدني (2/2)</h2>
-      <div class="grid grid-4">
-        <div class="card-stack">
-          <div class="media"><img src="IMG_8583.jpeg" alt="يسعدني 6" /></div>
-          <div class="below-caption">محاولة إسعاد 6</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3162.jpeg" alt="يسعدني 7" /></div>
-          <div class="below-caption">محاولة إسعاد 7</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3166.jpeg" alt="يسعدني 8" /></div>
-          <div class="below-caption">محاولة إسعاد 8</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3169.jpeg" alt="يسعدني 9" /></div>
-          <div class="below-caption">محاولة إسعاد 9</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 6: أشياء نحبها سوينها مع بعض (3 صور) -->
-    <section class="page">
-      <h2 class="section-title">أشياء نحبها سوينها مع بعض</h2>
-      <div class="grid grid-3">
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3133.jpeg" alt="مع بعض 1" /></div>
-          <div class="below-caption">ذكرى مشتركة 1</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3111.jpeg" alt="مع بعض 2" /></div>
-          <div class="below-caption">ذكرى مشتركة 2</div>
-        </div>
-        <div class="card-stack">
-          <div class="media"><img src="IMG_3163.jpeg" alt="مع بعض 3" /></div>
-          <div class="below-caption">ذكرى مشتركة 3</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="nav-buttons">
-      <button class="btn" id="prevBtn">السابق</button>
-      <span class="counter" id="counter"></span>
-      <button class="btn" id="nextBtn">التالي</button>
-    </div>
+<!-- 1. أوقات قضيناها سوا (4 صور + نص فوقها) -->
+<section class="section" id="memories-time">
+  <div class="eyebrow">Our little memories</div>
+  <h1>أوقات قضيناها سوا</h1>
+  <p>Some moments I want to keep close.</p>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_3122.jpeg" alt="أوقات قضيناها سوا 1"><div class="photo-overlay">أوقات قضيناها سوا — 1</div></div>
+    <div class="photo"><img src="IMG_6580.png" alt="أوقات قضيناها سوا 2"><div class="photo-overlay">أوقات قضيناها سوا — 2</div></div>
+    <div class="photo"><img src="IMG_3170.jpeg" alt="أوقات قضيناها سوا 3"><div class="photo-overlay">أوقات قضيناها سوا — 3</div></div>
+    <div class="photo"><img src="IMG_3171.jpeg" alt="أوقات قضيناها سوا 4"><div class="photo-overlay">أوقات قضيناها سوا — 4</div></div>
   </div>
+  <button class="next" data-next="memories-gifts">Next page →</button>
+</section>
 
-  <script>
-    const pages = document.querySelectorAll('.page');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const counter = document.getElementById('counter');
-    const dotsWrap = document.getElementById('dots');
-    let current = 0;
+<!-- 2. الهدايا اللي جبتها لي -->
+<section class="section" id="memories-gifts">
+  <div class="eyebrow">Gifts</div>
+  <h1>الهدايا اللي جبتها لي</h1>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_3844.jpeg" alt="هدية 1"></div>
+    <div class="photo"><img src="IMG_4926.jpeg" alt="هدية 2"></div>
+  </div>
+  <button class="next" data-next="memories-proud">Next page →</button>
+</section>
 
-    pages.forEach((_, i) => {
-      const d = document.createElement('button');
-      d.className = 'dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', `صفحة ${i + 1}`);
-      d.onclick = () => showPage(i);
-      dotsWrap.appendChild(d);
-    });
+<!-- 3. قد إيش كنت فخورة فيه -->
+<section class="section" id="memories-proud">
+  <div class="eyebrow">So proud</div>
+  <h1>قد إيش كنت فخورة فيه</h1>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_3110.png" alt="فخورة فيه 1"></div>
+    <div class="photo"><img src="IMG_3174.jpeg" alt="فخورة فيه 2"></div>
+  </div>
+  <button class="next" data-next="memories-happy-1">Next page →</button>
+</section>
 
-    function showPage(index) {
-      pages[current].classList.remove('active');
-      dotsWrap.children[current].classList.remove('active');
-      current = index;
-      pages[current].classList.add('active');
-      dotsWrap.children[current].classList.add('active');
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === pages.length - 1;
-      counter.textContent = `${current + 1} / ${pages.length}`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+<!-- 4. كيف كنت تحاول تسعدني (صفحة 1) -->
+<section class="section" id="memories-happy-1">
+  <div class="eyebrow">Always trying (1/2)</div>
+  <h1>كيف كنت تحاول تسعدني</h1>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_4818.jpeg" alt="يسعدني 1"></div>
+    <div class="photo"><img src="IMG_3120.jpeg" alt="يسعدني 2"></div>
+    <div class="photo"><img src="IMG_6176.jpeg" alt="يسعدني 3"></div>
+    <div class="photo"><img src="IMG_6679.jpeg" alt="يسعدني 4"></div>
+    <div class="photo"><img src="IMG_3161.jpeg" alt="يسعدني 5"></div>
+  </div>
+  <button class="next" data-next="memories-happy-2">More of how you made me smile →</button>
+</section>
 
-    prevBtn.onclick = () => { if (current > 0) showPage(current - 1); };
-    nextBtn.onclick = () => { if (current < pages.length - 1) showPage(current + 1); };
-    showPage(0);
-  </script>
-</body>
-</html>
+<!-- 5. كيف كنت تحاول تسعدني (صفحة 2) -->
+<section class="section" id="memories-happy-2">
+  <div class="eyebrow">Always trying (2/2)</div>
+  <h1>كيف كنت تحاول تسعدني</h1>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_8583.jpeg" alt="يسعدني 6"></div>
+    <div class="photo"><img src="IMG_3162.jpeg" alt="يسعدني 7"></div>
+    <div class="photo"><img src="IMG_3166.jpeg" alt="يسعدني 8"></div>
+    <div class="photo"><img src="IMG_3169.jpeg" alt="يسعدني 9"></div>
+  </div>
+  <button class="next" data-next="memories-together">Next page →</button>
+</section>
+
+<!-- 6. أشياء نحبها سوينها مع بعض -->
+<section class="section" id="memories-together">
+  <div class="eyebrow">Us</div>
+  <h1>أشياء نحبها سوينها مع بعض</h1>
+  <div class="memory-grid">
+    <div class="photo"><img src="IMG_3133.jpeg" alt="مع بعض 1"></div>
+    <div class="photo"><img src="IMG_3111.jpeg" alt="مع بعض 2"></div>
+    <div class="photo"><img src="IMG_3163.jpeg" alt="مع بعض 3"></div>
+  </div>
+  <button class="next" data-next="thankyou">One more thing →</button>
+</section>
+
+<section class="section" id="thankyou">
+  <div class="eyebrow">رسالة لك</div>
+  <h1>إلى مودي ♡</h1>
+  <p class="note">إلى من آوت إليه الروح قبل أن تلتقي الأيدي، إلى دفء أيّامي .. يا نهاية عامي ويا بداية عامي الذي أتى.</p>
+  <p class="note">أحمد الله أنّه وهبني رفيقًا يعرفُ قدر المودّة، ويصون عهد الأمانة. كأنك الوطنُ الذي لا يغادر القلب ولا تبدّله الأيام مهما تغيّرت.</p>
+  <p class="note">وجودك هو النور الذي أضاء عتمة وحدتي، وهوّن عليّ الكثير؛ فمعك لم أعد أشعر بالوحدة أبدًا. أرى كيف تسعى بكل صدق لتجعلني سعيدة، وكيف تبذل جهدك وأنت بعيد لتمنع عني أي حزن، وتلبي كل ما أتمناه.</p>
+  <p class="note">أنت السند الذي لا يميل، والحكاية التي تزداد جمالًا مع كل عام. أحبك حبًّا لا ينتهي.</p>
+  <button class="next" data-next="song">Listen with me ♡</button>
+</section>
+
+<section class="section" id="song"><div class="eyebrow">Our song</div><h1>A song for you ♡</h1><div class="music"><div style="font-size:30px">♫</div><p>Every time I hear this, I'll think of you.</p><audio id="bgMusic" controls preload="metadata"><source src="our-song.mp3" type="audio/mpeg">Your browser does not support audio.</audio></div><button class="next" data-next="final">One last page →</button></section>
+
+<section class="section" id="final"><div class="eyebrow">A new chapter</div><h1>Here's to us ♡</h1><p class="note">One more year of memories, little laughs, and choosing each other.</p><h1 style="font-size:clamp(25px,7vw,40px)">Happy New Year, my love.</h1><p>I'm so glad you're here.</p><div style="font-size:30px">♡ ♡ ♡</div></section>
+<footer>Made with love, just for you ♡</footer></main>
+<script>
+const envelope=document.getElementById('envelope');
+const bgMusic=document.getElementById('bgMusic');
+function openLetter(){
+  if(envelope.classList.contains('open'))return;
+  envelope.classList.add('open');
+  if(bgMusic){bgMusic.play().catch(()=>{});}
+  setTimeout(()=>{
+    document.getElementById('cover').style.display='none';
+    document.getElementById('welcome').classList.add('show');
+    document.getElementById('welcome').scrollIntoView({behavior:'smooth'});
+  },850);
+}
+document.getElementById('openBtn').addEventListener('click',openLetter);
+document.getElementById('envelopeWrap').addEventListener('click',openLetter);
+document.getElementById('envelopeWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.next);s.classList.add('show');s.scrollIntoView({behavior:'smooth',block:'start'})}));
+</script></body></html>
